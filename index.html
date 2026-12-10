@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShamCash — محفظة رقمية</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root{--bg:#0f1220;--panel:#171a2a;--card:#20243a;--blue:#5865f2;--text:#f7f8ff;--muted:#9da4b8;--green:#4fd1a1;--red:#ff6b81}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tajawal,Segoe UI,Arial,sans-serif}button,input,textarea{font:inherit}.app{max-width:560px;min-height:100vh;margin:auto;display:flex;flex-direction:column}.header{height:72px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;font-weight:800}.brandmark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#6d79ff,#3f51d8);display:grid;place-items:center}.main{flex:1;padding:0 16px 110px}.card{background:var(--panel);border:1px solid #292d43;border-radius:22px;padding:18px;margin:12px 0}.balance-card{background:linear-gradient(135deg,#5865f2,#3947bd);border:0}.balance-card small{opacity:.8}.amount{font-size:34px;font-weight:800;margin:7px 0}.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.action{border:0;color:var(--text);background:transparent;padding:8px 2px;border-radius:14px;cursor:pointer}.action i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:16px;background:#20243a;font-style:normal;font-size:20px}.action.primary i{background:var(--blue)}.section-title{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 8px}.link{border:0;background:none;color:#8ea2ff;cursor:pointer}.row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid #292d43}.row:last-child{border:0}.icon{width:44px;height:44px;border-radius:14px;background:#252941;display:grid;place-items:center}.row-info{flex:1}.muted{color:var(--muted)}.incoming{color:var(--green)}.outgoing{color:var(--red)}.nav{position:fixed;z-index:5;bottom:0;right:50%;transform:translateX(50%);width:min(560px,100%);height:82px;background:#171a29;border-top:1px solid #30364b;display:grid;grid-template-columns:repeat(5,1fr);align-items:center}.nav button{border:0;background:none;color:var(--muted);cursor:pointer}.nav button.active{color:#7d89ff}.nav .scan{width:58px;height:58px;border-radius:50%;background:var(--blue);color:white;margin:-28px auto 0;font-size:23px}.screen{display:none}.screen.active{display:block}.field{margin:12px 0}.field label{display:block;margin:0 4px 7px;color:var(--muted);font-size:14px}.field input,.field textarea{width:100%;border:1px solid #343951;background:#121526;color:white;border-radius:14px;padding:14px;outline:none}.field input:focus,.field textarea:focus{border-color:var(--blue)}.primary-btn{width:100%;border:0;border-radius:14px;padding:15px;background:var(--blue);color:white;font-weight:800;cursor:pointer}.danger{background:#c84c60}.qr-wrap{display:grid;place-items:center;min-height:220px}.qr-wrap canvas,.qr-wrap img{border:12px solid white;border-radius:12px}.login{min-height:100vh;display:grid;place-items:center;padding:24px}.login-card{width:min(420px,100%)}.logo-large{width:82px;height:82px;border-radius:25px;margin:0 auto 18px;background:linear-gradient(135deg,#6d79ff,#3f51d8);display:grid;place-items:center;font-size:32px}.center{text-align:center}.receipt-status{width:72px;height:72px;border-radius:50%;margin:10px auto;background:#243d38;color:var(--green);display:grid;place-items:center;font-size:34px}.detail{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #292d43}.toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-80px);background:#30364b;padding:12px 18px;border-radius:12px;transition:.25s;z-index:20}.toast.show{transform:translate(-50%,0)}@media(max-width:400px){.actions{gap:2px}.action i{width:46px;height:46px}}
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <main id="app" class="app">
+    <div id="login" class="login screen active">
+      <div class="login-card card">
+        <div class="logo-large">S</div>
+        <h1 class="center">ShamCash</h1>
+        <p class="center muted">محفظة رقمية آمنة وسريعة</p>
+        <div class="field"><label>اسم المستخدم</label><input id="username" value="admin" autocomplete="username"></div>
+        <div class="field"><label>كلمة المرور</label><input id="password" type="password" value="admin123" autocomplete="current-password"></div>
+        <button class="primary-btn" onclick="login()">تسجيل الدخول</button>
+      </div>
+    </div>
+
+    <div id="wallet" class="screen">
+      <header class="header"><div class="brand"><div class="brandmark">S</div>ShamCash</div><button class="link" onclick="show('notifications')">🔔</button></header>
+      <div class="main">
+        <section id="home" class="screen active"><div class="card balance-card"><small>الرصيد المتاح</small><div class="amount"><span id="balance">2,580,000</span> ل.س</div><small>حساب **** 2846</small></div>
+          <div class="actions"><button class="action primary" onclick="show('send')"><i>↗</i>إرسال</button><button class="action" onclick="show('receive')"><i>↙</i>استلام</button><button class="action" onclick="show('activity')"><i>≡</i>العمليات</button><button class="action" onclick="show('receipt')"><i>✓</i>الإيصال</button></div>
+          <div class="section-title"><strong>آخر العمليات</strong><button class="link" onclick="show('activity')">عرض الكل</button></div><div id="recent" class="card"></div>
+        </section>
+
+        <section id="send" class="screen"><div class="section-title"><strong>تحويل رصيد</strong><button class="link" onclick="show('home')">رجوع</button></div><div class="card"><div class="muted">الرصيد المتاح: <span id="available">2,580,000</span> ل.س</div><div class="field"><label>المستلم</label><input id="recipient" placeholder="الاسم أو عنوان المحفظة"></div><div class="field"><label>المبلغ</label><input id="amount" type="number" min="1" placeholder="0"></div><div class="field"><label>ملاحظة</label><textarea id="note" rows="3" placeholder="أضف ملاحظة"></textarea></div><button class="primary-btn" onclick="sendMoney()">تأكيد التحويل</button></div></section>
+
+        <section id="receive" class="screen"><div class="section-title"><strong>استلام مبلغ</strong><button class="link" onclick="show('home')">رجوع</button></div><div class="card center"><p class="muted">عنوان محفظتك</p><div id="qrcode" class="qr-wrap"></div><p id="walletAddress">shamcash://wallet/SHAM2846</p><button class="primary-btn" onclick="copyAddress()">نسخ عنوان المحفظة</button></div></section>
+
+        <section id="activity" class="screen"><div class="section-title"><strong>سجل العمليات</strong><button class="link" onclick="show('home')">رجوع</button></div><div id="transactions" class="card"></div></section>
+
+        <section id="receipt" class="screen"><div class="section-title"><strong>إيصال التحويل</strong><button class="link" onclick="show('home')">رجوع</button></div><div class="card center"><div class="receipt-status">✓</div><h2>تم التحويل بنجاح</h2><div id="receiptDetails"></div></div></section>
+
+        <section id="notifications" class="screen"><div class="section-title"><strong>الإشعارات</strong><button class="link" onclick="show('home')">رجوع</button></div><div id="notificationsList" class="card"></div></section>
+
+        <section id="account" class="screen"><div class="section-title"><strong>حسابي</strong><button class="link" onclick="show('home')">رجوع</button></div><div class="card"><div class="row"><div class="icon">👤</div><div class="row-info"><strong>حسين أحمد</strong><div class="muted">الحساب التجريبي</div></div></div><button class="primary-btn danger" onclick="logout()">تسجيل الخروج</button></div></section>
+      </div>
+      <nav class="nav"><button class="active" data-tab="home" onclick="show('home')">⌂<br>الرئيسية</button><button data-tab="activity" onclick="show('activity')">⇄<br>التحويلات</button><button class="scan" onclick="show('receive')">▦</button><button data-tab="services" onclick="show('home')">▦<br>الخدمات</button><button data-tab="account" onclick="show('account')">●<br>حسابي</button></nav>
+    </div>
+  </main>
+<script>
+const $=id=>document.getElementById(id);let balance=2580000;let transactions=[{title:'إحسان حجازي',subtitle:'اليوم · تحويل وارد',amount:750000,direction:'in',id:'603510700'},{title:'سوبرماركت الأمانة',subtitle:'أمس · دفع خدمات',amount:125000,direction:'out',id:'603510699'}];
+function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+function login(){if($('username').value.trim()==='admin'&&$('password').value==='admin123'){ $('login').classList.remove('active');$('wallet').classList.add('active');show('home');toast('مرحباً بك في ShamCash')}else toast('بيانات الدخول غير صحيحة')}
+function logout(){ $('wallet').classList.remove('active');$('login').classList.add('active');$('password').value=''}
+function show(id){document.querySelectorAll('#wallet .screen').forEach(s=>s.classList.remove('active'));const target=$(id);if(target)target.classList.add('active');document.querySelectorAll('.nav button[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));if(id==='receive')drawQR();if(id==='activity'||id==='home')renderTransactions();if(id==='notifications')renderNotifications();window.scrollTo(0,0)}
+function money(n){return new Intl.NumberFormat('ar-SY').format(n)}
+function renderTransactions(){const recent=transactions.slice(0,3).map(t=>`<div class="row"><div class="icon">${t.direction==='in'?'↙':'↗'}</div><div class="row-info"><strong>${t.title}</strong><div class="muted">${t.subtitle}</div></div><strong class="${t.direction==='in'?'incoming':'outgoing'}">${t.direction==='in'?'+':'−'}${money(t.amount)} ل.س</strong></div>`).join('');$('recent').innerHTML=recent||'<div class="muted center">لا توجد عمليات</div>'; $('transactions').innerHTML=recent||'';$('balance').textContent=money(balance);$('available').textContent=money(balance)}
+function sendMoney(){const r=$('recipient').value.trim(),n=Number($('amount').value);if(!r)return toast('أدخل اسم المستلم');if(!n||n<=0)return toast('أدخل مبلغاً صحيحاً');if(n>balance)return toast('الرصيد غير كافٍ');balance-=n;const tx={title:r,subtitle:'اليوم · عملية تجريبية',amount:n,direction:'out',id:'6035107'+(transactions.length+1),note:$('note').value.trim()||'—'};transactions.unshift(tx);renderTransactions();$('receiptDetails').innerHTML=`<div class="detail"><span class="muted">رقم العملية</span><strong>${tx.id}</strong></div><div class="detail"><span class="muted">المستلم</span><strong>${r}</strong></div><div class="detail"><span class="muted">المبلغ</span><strong>${money(n)} ل.س</strong></div><div class="detail"><span class="muted">الملاحظة</span><strong>${tx.note}</strong></div>`;$('recipient').value='';$('amount').value='';$('note').value='';show('receipt');toast('تمت العملية بنجاح')}
+function drawQR(){if(!window.QRCode)return;const el=$('qrcode');el.innerHTML='';new QRCode(el,{text:$('walletAddress').textContent,width:196,height:196,colorDark:'#171a2a',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
+async function copyAddress(){try{await navigator.clipboard.writeText($('walletAddress').textContent);toast('تم نسخ عنوان المحفظة')}catch(e){toast('تعذر النسخ تلقائياً')}}
+function renderNotifications(){ $('notificationsList').innerHTML=transactions.slice(0,4).map(t=>`<div class="row"><div class="icon">${t.direction==='in'?'↙':'↗'}</div><div class="row-info"><strong>${t.direction==='in'?'إيداع جديد':'تحويل صادر'}</strong><div class="muted">${t.title} · ${money(t.amount)} ل.س</div></div></div>`).join('')}
+window.addEventListener('load',()=>{renderTransactions();drawQR()});
+</script>
+</body>
+</html>

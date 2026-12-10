@@ -1,0 +1,17 @@
+[project]
+name = "shamcash"
+version = "1.0.0"
+description = "A Flet wallet demo for sending, receiving, and tracking money in Arabic"
+requires-python = ">=3.10"
+authors = [{ name = "hussein-ahmed-alfaris", email = "huseyinelfaris26@gmail.com" }]
+dependencies = ["flet"]
+
+[dependency-groups]
+dev = ["flet-cli", "flet-desktop", "flet-web"]
+
+[tool.flet]
+org = "dev.flet"
+product = "ShamCash"
+
+[tool.flet.app]
+path = "src"
